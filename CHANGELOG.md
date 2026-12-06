@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed (dependency audit)
+
+- `pnpm.overrides` pins transitive `cross-spawn` to 7.1.2. The lockfile has resolved 7.0.6 since the pnpm switch on 2026-11-08 (`eslint` `^7.0.6`, `@ai-sdk/mcp` `^7.0.6`, `@modelcontextprotocol/sdk` `^7.0.5`). Advisories published after that pin, with no lockfile change: [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) (critical, `>=7.0.0 <7.1.0`, patched in 7.1.0, published 2026-12-01), [GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) (high, `>=7.0.4 <7.1.0`, patched in 7.1.0, published 2026-12-04), and [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f) (high, `>=7.0.0 <7.1.1`, patched in 7.1.1, published 2026-12-04). 7.1.2 is the current 7.x release and includes those fixes. `pnpm audit --audit-level=high` fails on those three; the other three findings in the same report are `minimatch` at low and moderate and do not fail that gate.
+
 ### Changed (outcome tools and code quality)
 
 - MCP `tools/list` is 13 outcome tools (3,999 cl100k tokens) instead of 18 hand-written tools (17,287 tokens). `WORKDAY_EXPOSE_FULL_CATALOG=true` adds the 158 catalog operations as discovery-only tools (33,035 tokens) and is off by default. Permission ids such as `tool:get_my_time_off_balance` still deny the matching action.
